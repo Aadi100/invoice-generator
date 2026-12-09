@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free Invoice Generator, No Sign-Up, PDF Download | Radixyn</title>
+  <meta name="description" content="Free invoice generator for invoices, quotes and receipts. Live preview, 3 templates, PDF download and share links. No sign-up, nothing stored on a server.">
+  <link rel="canonical" href="https://invoice.radixyn.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Radixyn">
+  <meta property="og:title" content="Free Invoice Generator, No Sign-Up, PDF Download | Radixyn">
+  <meta property="og:description" content="Make invoices, quotes and receipts in your browser, then download a PDF or share a link. No account, and the document is never sent to a server.">
+  <meta property="og:url" content="https://invoice.radixyn.com/">
+  <meta property="og:image" content="https://invoice.radixyn.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radixyn Invoice Generator: invoice form with a live PDF preview">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Invoice Generator, No Sign-Up, PDF Download | Radixyn">
+  <meta name="twitter:description" content="Make invoices, quotes and receipts in your browser, then download a PDF or share a link. No account, and the document is never sent to a server.">
+  <meta name="twitter:image" content="https://invoice.radixyn.com/og-image.png">
+  <meta name="twitter:image:alt" content="Radixyn Invoice Generator: invoice form with a live PDF preview">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Radixyn">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/ibm-plex-sans-400.woff2">
+  <link rel="stylesheet" href="css/radixyn.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://radixyn.com/#org","name":"Radixyn","url":"https://radixyn.com","logo":"https://invoice.radixyn.com/apple-touch-icon.png"},
+ {"@type":"WebSite","@id":"https://invoice.radixyn.com/#website","url":"https://invoice.radixyn.com/","name":"Radixyn Invoice Generator","publisher":{"@id":"https://radixyn.com/#org"},"inLanguage":"en"},
+ {"@type":"WebApplication","@id":"https://invoice.radixyn.com/#app","name":"Radixyn Invoice Generator","url":"https://invoice.radixyn.com/","description":"Free invoice, quote and receipt generator that runs in the browser. Live preview, three templates, client-side PDF download, drafts and share links. No sign-up and no server storage.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Current Chrome, Edge, Firefox or Safari with JavaScript. PDF download loads pdf-lib from cdn.jsdelivr.net.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Invoices, quotes and receipts","Classic, Modern and Minimal templates, A4 or US Letter","Line items with per-line discount and tax","Global discount, up to 5 taxes, shipping and amount paid","About 300 currencies with locale number formatting","Logo upload and drawn signature","PDF download with selectable text, generated in the browser","Drafts, business and client profiles saved in the browser","Auto-numbering per document type","Read-only share links that keep the document in the URL","JSON import and export"],"image":"https://invoice.radixyn.com/og-image.png","publisher":{"@id":"https://radixyn.com/#org"},"inLanguage":"en"}
+]}
+  </script>
+</head>
+<body data-mode="edit">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header rx-header">
+    <p class="rx-brand"><span class="rx-brand-company">Radixyn</span><span class="rx-brand-sep" aria-hidden="true">/</span><span class="rx-brand-app">Invoice Generator</span></p>
+    <div id="edit-toolbar" class="toolbar rx-header-actions" role="group" aria-label="Document actions">
+      <details class="menu" id="file-menu">
+        <summary class="btn btn-ghost">File <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+        <div class="menu-pop">
+          <button type="button" id="btn-new" class="menu-item">New</button>
+          <button type="button" id="btn-drafts" class="menu-item">Drafts</button>
+          <button type="button" id="btn-save-draft" class="menu-item">Save draft</button>
+          <hr class="menu-sep">
+          <button type="button" id="btn-import-json" class="menu-item">Import JSON</button>
+          <button type="button" id="btn-export-json" class="menu-item">Export JSON</button>
+        </div>
+      </details>
+      <button type="button" id="btn-share" class="btn">Share link</button>
+      <button type="button" id="btn-pdf" class="btn btn-primary" data-pdf-btn>Download PDF</button>
+      <input type="file" id="file-json" accept="application/json,.json" hidden>
+    </div>
+    <button type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Switch to dark theme" title="Theme"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5z" fill="currentColor" stroke="none"/></svg></button>
+  </header>
+
+  <div id="shared-banner" class="banner" hidden>
+    <div>
+      <strong id="shared-title">Shared document</strong>
+      <p class="small">Read-only view opened from a link. Share links are <strong>not encrypted</strong>, so anyone with the link can read everything in it.</p>
+    </div>
+    <div class="row gap wrap">
+      <button type="button" id="btn-shared-pdf" class="btn btn-primary" data-pdf-btn>Download PDF</button>
+      <button type="button" id="btn-shared-edit" class="btn">Edit a copy</button>
+      <button type="button" id="btn-shared-close" class="btn btn-ghost">Close and go to my editor</button>
+    </div>
+  </div>
+  <p id="storage-warning" class="banner banner-warn" role="alert" hidden>Your browser storage is full or disabled, so autosave isn't working. Download the PDF or export JSON to keep your work.</p>
+  <p id="share-compat" class="banner banner-warn" hidden>This browser lacks CompressionStream, so share links will be longer.</p>
+
+  <main id="main">
+    <!-- EDITOR -->
+    <section id="editor" class="editor" aria-label="Document editor">
+      <form id="doc-form" novalidate autocomplete="off">
+        <fieldset class="section">
+          <legend>Document</legend>
+          <div class="segmented" role="radiogroup" aria-label="Document type">
+            <input type="radio" name="type" id="t-invoice" value="invoice"><label for="t-invoice">Invoice</label>
+            <input type="radio" name="type" id="t-quote" value="quote"><label for="t-quote">Quote</label>
+            <input type="radio" name="type" id="t-receipt" value="receipt"><label for="t-receipt">Receipt</label>
+          </div>
+          <div class="grid-2">
+            <label><span id="lbl-number">Invoice #</span>
+              <span class="input-with-btn">
+                <input id="f-number" class="input" type="text" maxlength="40" required>
+                <button type="button" id="btn-next-number" class="btn btn-small" title="Use the next number in sequence">Use next #</button>
+              </span>
+            </label>
+            <label>Template
+              <select id="f-template" class="input">
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+                <option value="minimal">Minimal</option>
+              </select>
+            </label>
+            <label><span id="lbl-issue">Issue date</span><input id="f-issue" class="input" type="date" required></label>
+            <div id="due-wrap">
+              <label><span id="lbl-due">Due date</span><input id="f-due" class="input" type="date"></label>
+              <div class="quick-due" role="group" aria-label="Quick due date">
+                <button type="button" class="rx-tag chip" data-due-days="7">Net 7</button>
+                <button type="button" class="rx-tag chip" data-due-days="14">Net 14</button>
+                <button type="button" class="rx-tag chip" data-due-days="30">Net 30</button>
+              </div>
+            </div>
+            <label>Currency<select id="f-currency" class="input"></select></label>
+            <label>Number format (locale)<select id="f-locale" class="input"></select></label>
+            <label>Accent colour<input id="f-accent" class="color" type="color"></label>
+            <label>Paper size
+              <select id="f-paper" class="input">
+                <option value="A4">A4</option>
+                <option value="Letter">US Letter</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>Your business</legend>
+          <div class="profile-bar">
+            <label class="visually-hidden" for="b-profile">Saved businesses</label>
+            <select id="b-profile" class="input"></select>
+            <button type="button" id="b-profile-save" class="btn btn-small">Save as profile</button>
+            <button type="button" id="b-profile-delete" class="btn btn-small btn-ghost" disabled>Delete</button>
+          </div>
+          <div class="grid-2">
+            <label>Business name<input class="input" type="text" data-party="business" data-key="name" maxlength="120" autocomplete="organization"></label>
+            <label>Email<input class="input" type="email" data-party="business" data-key="email" maxlength="160" autocomplete="email"></label>
+            <label>Phone<input class="input" type="tel" data-party="business" data-key="phone" maxlength="40" autocomplete="tel"></label>
+            <label>Website<input class="input" type="text" data-party="business" data-key="website" maxlength="160" autocomplete="url"></label>
+            <label class="span-2">Address<textarea class="input" rows="3" data-party="business" data-key="address" maxlength="400"></textarea></label>
+            <label>Tax / VAT ID<input class="input" type="text" data-party="business" data-key="taxId" maxlength="60"></label>
+            <div class="logo-field">
+              <span class="label-text">Logo</span>
+              <div class="row gap wrap">
+                <label class="btn btn-small file-btn">Upload logo<input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="visually-hidden"></label>
+                <img id="logo-thumb" class="logo-thumb" alt="Current logo" hidden>
+                <button type="button" id="btn-logo-remove" class="btn btn-small btn-ghost" hidden>Remove</button>
+              </div>
+              <span class="small muted">PNG/JPEG/WebP/GIF up to 5 MB. Resized to max 480×200.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend id="lbl-client">Bill to</legend>
+          <div class="profile-bar">
+            <label class="visually-hidden" for="c-profile">Saved clients</label>
+            <select id="c-profile" class="input"></select>
+            <button type="button" id="c-profile-save" class="btn btn-small">Save as profile</button>
+            <button type="button" id="c-profile-delete" class="btn btn-small btn-ghost" disabled>Delete</button>
+          </div>
+          <div class="grid-2">
+            <label>Client name<input class="input" type="text" data-party="client" data-key="name" maxlength="120"></label>
+            <label>Email<input class="input" type="email" data-party="client" data-key="email" maxlength="160"></label>
+            <label>Phone<input class="input" type="tel" data-party="client" data-key="phone" maxlength="40"></label>
+            <label>Tax / VAT ID<input class="input" type="text" data-party="client" data-key="taxId" maxlength="60"></label>
+            <label class="span-2">Address<textarea class="input" rows="3" data-party="client" data-key="address" maxlength="400"></textarea></label>
+            <input type="hidden" data-party="client" data-key="website">
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>Line items</legend>
+          <ol id="items" class="items"></ol>
+          <p id="items-empty" class="muted small" hidden>No items yet.</p>
+          <button type="button" id="btn-add-item" class="btn">Add item</button>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>Totals</legend>
+          <div class="grid-2">
+            <div>
+              <span class="label-text" id="disc-label">Discount (applied before tax)</span>
+              <div class="input-with-btn" role="group" aria-labelledby="disc-label">
+                <select id="f-discount-kind" class="input narrow" aria-label="Discount type">
+                  <option value="pct">%</option>
+                  <option value="amount">Amount</option>
+                </select>
+                <label class="suffix grow"><input id="f-discount-value" class="input num" type="text" inputmode="decimal" maxlength="20" aria-label="Discount value"><span id="f-discount-unit" aria-hidden="true">%</span></label>
+              </div>
+            </div>
+            <label>Shipping <span class="cur-sym muted"></span><input id="f-shipping" class="input num" type="text" inputmode="decimal" maxlength="20"></label>
+          </div>
+          <div class="taxes-block">
+            <span class="label-text">Taxes on subtotal (e.g. VAT, GST)</span>
+            <ul id="taxes" class="taxes"></ul>
+            <button type="button" id="btn-add-tax" class="btn btn-small">Add tax</button>
+          </div>
+          <div id="paid-wrap" class="grid-2">
+            <label>Amount paid <span class="cur-sym muted"></span><input id="f-paid" class="input num" type="text" inputmode="decimal" maxlength="20"></label>
+            <label class="check"><input id="f-paid-full" type="checkbox"> Paid in full</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>Notes &amp; payment</legend>
+          <label>Payment details (bank, IBAN, PayPal…)<textarea id="f-payment" class="input" rows="3" maxlength="1000"></textarea></label>
+          <label>Notes<textarea id="f-notes" class="input" rows="3" maxlength="2000"></textarea></label>
+          <label>Terms &amp; conditions<textarea id="f-terms" class="input" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>Signature</legend>
+          <p class="small muted" id="sig-help">Sign with a mouse, pen or finger. Drawing again replaces a saved signature.</p>
+          <canvas id="sig-canvas" class="sig-canvas" role="img" aria-label="Signature pad" aria-describedby="sig-help"></canvas>
+          <div class="row gap wrap">
+            <button type="button" id="btn-sig-undo" class="btn btn-small">Undo stroke</button>
+            <button type="button" id="btn-sig-clear" class="btn btn-small btn-ghost">Clear</button>
+          </div>
+          <label>Signer name / title<input id="f-sign-name" class="input" type="text" maxlength="80"></label>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="preview-col" aria-labelledby="preview-h">
+      <div class="preview-head">
+        <h2 id="preview-h">Preview</h2>
+        <p id="summary" class="small muted"></p>
+      </div>
+      <p id="pdf-warning" class="banner banner-warn small" hidden>The last PDF replaced some characters its built-in font can't display, such as non-Latin scripts. The on-screen preview still shows them.</p>
+      <div id="preview" class="preview"></div>
+      <p class="small muted">Share links put the whole document in the URL after <code>#</code>. They are never sent to a server, but they are <strong>not encrypted</strong>: anyone who has the link can read it.</p>
+    </section>
+  </main>
+  <a id="preview-jump" class="btn preview-jump" href="#preview-h">Preview <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></a>
+
+  <dialog id="share-dialog" aria-labelledby="share-h">
+    <h2 id="share-h">Share link</h2>
+    <p class="small">Anyone with this link can view the document and download the PDF. The data lives in the link itself and is <strong>not encrypted</strong>, so only share it with people who should see it.</p>
+    <label for="share-url">Link</label>
+    <textarea id="share-url" class="input mono" rows="4" readonly></textarea>
+    <ul id="share-notes" class="small notes"></ul>
+    <div class="row gap end">
+      <button type="button" id="btn-copy" class="btn btn-primary">Copy link</button>
+      <button type="button" id="share-close" class="btn">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="drafts-dialog" aria-labelledby="drafts-h">
+    <h2 id="drafts-h">Saved drafts</h2>
+    <p class="small muted">Stored in this browser only (localStorage).</p>
+    <p id="drafts-empty" class="muted">No drafts saved yet.</p>
+    <ul id="drafts-list" class="drafts"></ul>
+    <div class="row gap end"><button type="button" id="drafts-close" class="btn">Close</button></div>
+  </dialog>
+
+  <section class="seo-about" aria-labelledby="about-h">
+    <h1 id="about-h">Free invoice generator with PDF download</h1>
+    <p>Fill in the form above and the invoice updates in the preview as you type. When it looks right, download a PDF or copy a share link. The same editor makes quotes and receipts. There is no sign-up, and the document stays in your browser.</p>
+
+    <h2>How to make an invoice</h2>
+    <ol>
+      <li>Choose Invoice, Quote or Receipt, then a template (Classic, Modern or Minimal), currency and paper size.</li>
+      <li>Enter your business details and the client's. Save either one as a profile to reuse it next time.</li>
+      <li>Add line items with quantity and unit price, plus any discount, taxes, shipping and amount already paid.</li>
+      <li>Add payment details, notes or terms, and sign with a mouse, pen or finger if you want a signature.</li>
+      <li>Press <strong>Download PDF</strong>, or <strong>Share link</strong> to send a read-only copy.</li>
+    </ol>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Three document types. Labels, totals and the PAID stamp change to match the type, and quotes get a "valid until" date instead of a due date.</li>
+      <li>Each line has its own discount and tax rate. On top of that you can add a discount (percentage or fixed amount, applied before tax), up to 5 taxes such as VAT or GST, shipping, and an amount paid, and the balance due is worked out for you.</li>
+      <li>About 300 currencies, with number formatting by locale, so 1234.56 can print as 1.234,56 € for a German client. Amounts are stored as whole cents and calculated with integers, so totals do not pick up floating point rounding errors.</li>
+      <li>Invoice numbers count up per type (INV-0001, QUO-0001, RCT-0001), with Net 7, 14 and 30 buttons for the due date.</li>
+      <li>Logo upload (PNG, JPEG, WebP or GIF up to 5 MB) and a signature pad.</li>
+      <li>The PDF is built in your browser with selectable text. Long item lists continue onto extra pages with repeated table headers and page numbers.</li>
+      <li>Drafts, autosave, and JSON import and export.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>The app has no backend and no analytics. Your drafts, saved profiles and invoice counters live in this browser's local storage, and clearing site data deletes them. The only outside request is the pdf-lib library from jsDelivr, which the page checks with a Subresource Integrity hash before running it.</p>
+    <p>A share link puts the whole document in the part of the URL after <code>#</code>, which browsers do not send to the server. The link is not encrypted, though. Anyone who has it can read the names, addresses and amounts in it, so send it only to the person who should see the invoice.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>The PDF uses built-in Latin fonts. Accents are kept or simplified, symbols such as ₹ print as the currency code, and scripts such as Chinese, Arabic or Cyrillic show in the preview but turn into question marks in the PDF. The app warns you when that happens.</li>
+      <li>Up to 100 line items per document and 5 global taxes.</li>
+      <li>Share links are capped at 30,000 characters, so a large logo or signature is left out of the link (the PDF always keeps them).</li>
+      <li>Browser storage holds about 5 MB, which limits how many drafts with logos you can keep.</li>
+      <li>Downloading a PDF needs to reach cdn.jsdelivr.net, so it fails offline or behind some content blockers.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <h3>Is this invoice generator really free?</h3>
+    <p>Yes. There is no account, no paid tier and no watermark on the PDF.</p>
+    <h3>Do I need to sign up or install anything?</h3>
+    <p>No. It runs in a current Chrome, Edge, Firefox or Safari.</p>
+    <h3>Can I add VAT or GST to an invoice?</h3>
+    <p>Yes. Add up to 5 taxes on the subtotal, such as VAT and a local tax, or set a tax rate on individual lines.</p>
+    <h3>Can I make a quote or a receipt instead?</h3>
+    <p>Yes. Switch the document type at the top of the form. The labels, dates and totals change to match.</p>
+    <h3>Where are my invoices saved?</h3>
+    <p>In your browser's local storage on this device. Save a draft or export JSON to keep a copy, and download the PDF for your records.</p>
+    <h3>How do I send an invoice to a client?</h3>
+    <p>Download the PDF and attach it to an email, or create a share link. The client opens a read-only view and can download the same PDF.</p>
+
+    <section class="seo-more" aria-labelledby="more-h">
+      <h2 id="more-h">More free tools from Radixyn</h2>
+      <ul>
+        <li><a href="https://subtitles.radixyn.com/">Subtitle Generator</a>: turn audio and video into SRT or VTT subtitles, with Whisper running in your browser.</li>
+        <li><a href="https://background.radixyn.com/">Background Remover</a>: remove backgrounds from many images at once and download transparent PNGs.</li>
+        <li><a href="https://record.radixyn.com/">Screen Recorder</a>: record your screen and webcam, add zooms in the editor, export MP4 or WebM.</li>
+        <li><a href="https://extract.radixyn.com/">Document Extractor</a>: pull fields and line items from invoices, receipts and bank statements into Excel, CSV or JSON.</li>
+        <li><a href="https://sql.radixyn.com/">Schema to SQL</a>: paste a database schema, see an ER diagram, and turn plain-English questions into SQL.</li>
+        <li><a href="https://repodocs.radixyn.com/">Repo Doc Generator</a>: get a README, API docs and an architecture diagram from a public GitHub repo.</li>
+        <li><a href="https://webhooks.radixyn.com/">Webhook Debugger</a>: capture webhooks, check Stripe and GitHub signatures, replay requests and send mock events.</li>
+        <li><a href="https://pdf.radixyn.com/">PDF Tools</a>: merge, split, redact, sign and fill PDFs without uploading them.</li>
+        <li><a href="https://policies.radixyn.com/">Policy Generator</a>: draft a privacy policy, terms of service, refund and cookie policy from a questionnaire.</li>
+      </ul>
+    </section>
+  </section>
+
+  <footer class="owner-footer rx-footer">
+    <p class="owner-line"><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a> &middot; &copy; 2026 Radixyn. All rights reserved.</p>
+  </footer>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

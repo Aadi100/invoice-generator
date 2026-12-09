@@ -1,0 +1,18 @@
+{
+  "name": "invoice-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invoice, quote and receipt generator with live preview, client-side PDF and shareable links. No backend.",
+  "author": "Radixyn",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "serve": "node server.js",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/app.js && node --check js/utils.js && node --check js/money.js && node --check js/schema.js && node --check js/storage.js && node --check js/share.js && node --check js/signature.js && node --check js/logo.js && node --check js/preview.js && node --check js/pdf.js",
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

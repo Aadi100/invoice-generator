@@ -1,0 +1,28 @@
+# Invoice Generator by Radixyn
+
+A free invoice generator for invoices, quotes and receipts. It shows a live preview, creates a PDF in the browser and can make a share link, with no sign-up.
+
+URL: https://invoice.radixyn.com/
+
+## Key facts
+
+- Free, no account, no backend. Documents are not sent to any server.
+- Document types: invoice, quote, receipt. Templates: Classic, Modern, Minimal. Paper: A4 or US Letter.
+- Line items with quantity, unit price, per-line discount and tax; global discount, up to 5 taxes, shipping, amount paid and balance due.
+- About 300 ISO currencies with locale-aware number formatting. Money math uses integer minor units, not floating point.
+- PDF is generated client-side with pdf-lib (loaded from jsDelivr with Subresource Integrity). Text in the PDF is selectable.
+- Drafts, business and client profiles, and invoice numbering are saved in the browser's localStorage.
+- Share links store the whole document in the URL hash (#doc=...). The hash is not sent to a server, but links are not encrypted.
+- Limits: 100 line items; PDF fonts cover Latin-1 only (other scripts show in the preview but not in the PDF); share links over 30,000 characters drop the signature and logo; PDF export needs access to cdn.jsdelivr.net.
+
+## More free tools from Radixyn
+
+- [Subtitle Generator](https://subtitles.radixyn.com/): turn audio and video into SRT or VTT subtitles, with Whisper running in your browser
+- [Background Remover](https://background.radixyn.com/): remove backgrounds from many images at once and download transparent PNGs
+- [Screen Recorder](https://record.radixyn.com/): record your screen and webcam, add zooms in the editor, export MP4 or WebM
+- [Document Extractor](https://extract.radixyn.com/): pull fields and line items from invoices, receipts and bank statements into Excel, CSV or JSON
+- [Schema to SQL](https://sql.radixyn.com/): paste a database schema, see an ER diagram, and turn plain-English questions into SQL
+- [Repo Doc Generator](https://repodocs.radixyn.com/): get a README, API docs and an architecture diagram from a public GitHub repo
+- [Webhook Debugger](https://webhooks.radixyn.com/): capture webhooks, check Stripe and GitHub signatures, replay requests and send mock events
+- [PDF Tools](https://pdf.radixyn.com/): merge, split, redact, sign and fill PDFs without uploading them
+- [Policy Generator](https://policies.radixyn.com/): draft a privacy policy, terms of service, refund and cookie policy from a questionnaire
